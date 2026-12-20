@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Akash | @sheikhakash69 &amp; @Akash_eth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff7f4;
+      --card: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(225, 29, 72, 0.12);
+      --text: #1c1015;
+      --mute: #644d56;
+      --accent-orange: #f97316;
+      --accent-pink: #e11d48;
+      --accent-soft: rgba(244, 63, 94, 0.10);
+      --ok: #059669;
+      --ok-bg: rgba(16, 185, 129, 0.10);
+      --err: #be123c;
+      --radius-lg: 26px;
+      --radius-md: 14px;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Holographic Iridescent Pearl & Rose-Quartz Canvas Base */
+    .sunset-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 65% at 10% 10%, rgba(251, 146, 60, 0.42), transparent 60%),
+        radial-gradient(ellipse 80% 65% at 90% 15%, rgba(236, 72, 153, 0.38), transparent 60%),
+        radial-gradient(ellipse 85% 65% at 75% 88%, rgba(244, 114, 182, 0.38), transparent 60%),
+        radial-gradient(ellipse 75% 60% at 15% 88%, rgba(253, 224, 71, 0.28), transparent 60%),
+        linear-gradient(135deg, #fff4f0 0%, #ffe8f0 50%, #fff1e6 100%);
+    }
+
+    .silk-ribbon {
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(251, 146, 60, 0.24) 0deg,
+        rgba(244, 114, 182, 0.26) 90deg,
+        rgba(253, 224, 71, 0.20) 180deg,
+        rgba(219, 39, 119, 0.24) 270deg,
+        rgba(251, 146, 60, 0.24) 360deg
+      );
+      filter: blur(70px);
+      animation: silkDrift 24s linear infinite;
+      will-change: transform;
+    }
+
+    .warm-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      will-change: transform;
+    }
+
+    .blob-a {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.26), transparent 70%);
+      top: -140px;
+      right: 8%;
+      animation: floatA 18s ease-in-out infinite alternate;
+    }
+
+    .blob-b {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.24), transparent 70%);
+      bottom: -160px;
+      left: 4%;
+      animation: floatB 22s ease-in-out infinite alternate;
+    }
+
+    /* Subtle Fine Paper-Dot Texture */
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(190, 24, 93, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.14), rgba(244, 114, 182, 0.08) 45%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes silkDrift {
+      from { transform: rotate(0deg) scale(1.04); }
+      to { transform: rotate(360deg) scale(1.04); }
+    }
+    @keyframes floatA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, 70px) scale(1.14); }
+    }
+    @keyframes floatB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, -65px) scale(1.12); }
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 20;
+    }
+
+    .lang-select {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      border: 1px solid rgba(225, 29, 72, 0.16);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 14px -4px rgba(190, 24, 93, 0.1);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lang-select:hover, .lang-select:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    /* Main Layout */
+    main.gate {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 24px 48px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 44px;
+      align-items: center;
+    }
+
+    /* Brand Row with Avatar */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #f97316, #e11d48, #ec4899);
+      box-shadow: 0 10px 26px -6px rgba(225, 29, 72, 0.35);
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2.5px solid #fff7f4;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 7px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(225, 29, 72, 0.14);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px -4px rgba(190, 24, 93, 0.10);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.22);
+    }
+
+    .pill-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pill-ico.x { background: #1c1015; }
+    .pill-ico.tg { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.35rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    h1 .grad {
+      background: linear-gradient(115deg, #ea580c 0%, #e11d48 55%, #db2777 100%);
+      background-size: 180% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineText 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes shineText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .hero-p {
+      margin: 0 0 24px;
+      color: var(--mute);
+      font-size: 15.5px;
+      line-height: 1.62;
+      max-width: 450px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(225, 29, 72, 0.10);
+      backdrop-filter: blur(12px);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mute);
+      transition: all 0.25s ease;
+    }
+
+    .checklist li.active {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(249, 115, 22, 0.42);
+      color: var(--text);
+      box-shadow: 0 8px 24px -10px rgba(249, 115, 22, 0.22);
+    }
+
+    .checklist li.done {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(236, 253, 245, 0.88);
+      color: #064e3b;
+    }
+
+    .chk-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chk-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(100, 77, 86, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .checklist li.done .chk-dot {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .chk-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.06);
+      color: var(--mute);
+    }
+
+    .checklist li.done .chk-tag {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--ok);
+    }
+
+    /* Editorial Ceramic-Glass Card */
+    .card {
+      position: relative;
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow:
+        0 26px 65px -16px rgba(190, 24, 93, 0.15),
+        0 8px 24px -8px rgba(249, 115, 22, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-bottom: 12px;
+    }
+
+    .pos {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 26px;
+    }
+
+    .bars i {
+      display: block;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(190, 24, 93, 0.10);
+      transition: background 0.3s ease;
+    }
+
+    .bars i.active {
+      background: linear-gradient(90deg, #f97316, #e11d48);
+    }
+
+    .bars i.done {
+      background: var(--ok);
+    }
+
+    .step {
+      position: relative;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .step[hidden] { display: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .ico-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(225, 29, 72, 0.12));
+      border: 1px solid rgba(225, 29, 72, 0.16);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .ico-box.avatar {
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #f97316, #e11d48);
+    }
+
+    .ico-box.avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #ffffff;
+    }
+
+    .bg-num {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.2px rgba(225, 29, 72, 0.18);
+      user-select: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #be123c;
+      background: rgba(244, 63, 94, 0.10);
+      border: 1px solid rgba(244, 63, 94, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .step p.desc {
+      margin: 0 0 18px;
+      color: var(--mute);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 1.5px solid rgba(100, 77, 86, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-row input:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    /* Premium Matching Sunset Coral-Rose Buttons */
+    .btn-primary, .btn-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+      box-shadow:
+        0 10px 24px -6px rgba(225, 29, 72, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary::after, .btn-action::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: sheen 4s ease-in-out infinite;
+    }
+
+    @keyframes sheen {
+      0%, 62% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .btn-primary:hover, .btn-action:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow:
+        0 14px 28px -6px rgba(225, 29, 72, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 14px 20px;
+      margin-bottom: 10px;
+    }
+
+    .btn-action.tg {
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+      box-shadow:
+        0 10px 24px -6px rgba(190, 24, 93, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-action.unlock {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow:
+        0 10px 26px -6px rgba(5, 150, 105, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      animation: pulseUnlock 2.2s ease-in-out infinite;
+    }
+
+    .btn-action.off {
+      opacity: 0.42;
+      pointer-events: none;
+      animation: none;
+    }
+
+    @keyframes pulseUnlock {
+      0%, 100% { box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.42); }
+      50% { box-shadow: 0 12px 32px -2px rgba(16, 185, 129, 0.65); }
+    }
+
+    .note {
+      min-height: 20px;
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mute);
+    }
+
+    .note.ok { color: var(--ok); }
+    .note.err { color: var(--err); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(225, 29, 72, 0.10);
+    }
+
+    .btn-ghost {
+      background: rgba(225, 29, 72, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(225, 29, 72, 0.14);
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-ghost:hover:not(:disabled) { background: rgba(225, 29, 72, 0.12); }
+    .btn-ghost:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots { display: flex; gap: 7px; }
+    .dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(190, 24, 93, 0.18);
+      transition: all 0.25s ease;
+    }
+    .dots i.active {
+      background: var(--accent-pink);
+      transform: scale(1.28);
+    }
+
+    .count {
+      text-align: center;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mute);
+    }
+
+    /* Vault View */
+    main.vault {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 76px 24px 64px;
+      animation: fadeSlide 0.35s ease;
+    }
+    main.vault[hidden] { display: none; }
+
+    .vault-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .vault-head h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 8px; }
+    .vault-head p { margin: 0; color: var(--mute); font-size: 15px; }
+
+    .vault-sec h2 {
+      font-size: 13.5px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-pink);
+      margin: 0 0 14px;
+    }
+
+    .vault-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+    }
+
+    .vault-grid a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(225, 29, 72, 0.12);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 8px 20px -10px rgba(190, 24, 93, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vault-grid a:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-orange);
+      box-shadow: 0 14px 28px -10px rgba(249, 115, 22, 0.22);
+    }
+
+    .v-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .v-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f97316, #e11d48);
+      flex-shrink: 0;
+    }
+
+    .v-info strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .v-info small { display: block; color: var(--mute); font-size: 12.5px; }
+    .v-arrow { color: var(--mute); font-size: 18px; flex-shrink: 0; }
+
+    @media (max-width: 780px) {
+      .hero-p, .checklist { display: none; }
+      .shell { gap: 22px; }
+      h1 { margin-bottom: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #fx, .spotlight { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sunset-bg" aria-hidden="true">
+    <div class="silk-ribbon"></div>
+    <div class="warm-blob blob-a"></div>
+    <div class="warm-blob blob-b"></div>
+  </div>
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="topbar">
+    <select id="lang" class="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="bn">বাংলা</option>
+      <option value="es">Español</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
+  <main class="gate" id="gate">
+    <div class="shell">
+      <section>
+        <div class="brand-row">
+          <div class="avatar-ring">
+            <img src="./avatar.jpg" alt="Akash" />
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://x.com/sheikhakash69" target="_blank" rel="noopener">
+              <span class="pill-ico x">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </span>
+              @sheikhakash69
+            </a>
+            <a class="pill" href="https://t.me/Akash_eth" target="_blank" rel="noopener">
+              <span class="pill-ico tg">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              </span>
+              @Akash_eth
+            </a>
+          </div>
+        </div>
+
+        <h1 id="heroTitle">Unlock the <span class="grad">drop.</span></h1>
+        <p class="hero-p" id="heroSub">
+          Complete the verification steps below—paste an X post link, follow @sheikhakash69, and join @Akash_eth on Telegram to unlock access.
+        </p>
+
+        <ul class="checklist" id="checklist">
+          <li id="l1" class="active">
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c1">Paste X post link</span></span>
+            <span class="chk-tag" data-i="t1">Step 1</span>
+          </li>
+          <li id="l2">
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c2">Follow @sheikhakash69</span></span>
+            <span class="chk-tag" data-i="t2">Step 2</span>
+          </li>
+          <li id="l3">
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c3">Join @Akash_eth</span></span>
+            <span class="chk-tag" data-i="t3">Step 3</span>
+          </li>
+          <li id="l4">
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c4">Open the vault</span></span>
+            <span class="chk-tag" data-i="t4">Unlock</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-label="Verification steps">
+        <div class="card-head">
+          <span data-i="how">Verification Progress</span>
+          <span class="pos" id="pos">1 / 4</span>
+        </div>
+
+        <div class="bars" id="bars">
+          <i class="active"></i><i></i><i></i><i></i>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step" data-step="0">
+          <div class="step-top">
+            <div class="ico-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <span class="bg-num">01</span>
+          </div>
+          <span class="badge" data-i="b1">Step 1 of 3</span>
+          <h2 data-i="s1t">Paste a post link</h2>
+          <p class="desc" data-i="s1d">Copy and paste a valid X (Twitter) post link below to verify.</p>
+          <div class="input-row">
+            <input id="url" type="url" placeholder="https://x.com/username/status/123456" autocomplete="off" />
+            <button id="paste" type="button" class="btn-primary" data-i="paste">Paste</button>
+          </div>
+          <p class="note" id="n1" role="status"></p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="1" hidden>
+          <div class="step-top">
+            <div class="ico-box avatar">
+              <img src="./avatar.jpg" alt="Akash (@sheikhakash69)" />
+            </div>
+            <span class="bg-num">02</span>
+          </div>
+          <span class="badge" data-i="b2">Step 2 of 3</span>
+          <h2 data-i="s2t">Follow @sheikhakash69</h2>
+          <p class="desc" data-i="s2d">Open X and follow @sheikhakash69 to unlock the next step.</p>
+          <a id="followX" class="btn-action" href="https://x.com/sheikhakash69" target="_blank" rel="noopener" data-i="s2btn">Follow on X →</a>
+          <p class="note" id="n2" role="status"></p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="2" hidden>
+          <div class="step-top">
+            <div class="ico-box avatar">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            </div>
+            <span class="bg-num">03</span>
+          </div>
+          <span class="badge" data-i="b3">Step 3 of 3</span>
+          <h2 data-i="s3t">Join @Akash_eth</h2>
+          <p class="desc" data-i="s3d">Join the Telegram channel @Akash_eth for updates and drops.</p>
+          <a id="joinTg" class="btn-action tg" href="https://t.me/Akash_eth" target="_blank" rel="noopener" data-i="s3btn">Join Telegram →</a>
+          <p class="note" id="n3" role="status"></p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step="3" hidden>
+          <div class="step-top">
+            <div class="ico-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            </div>
+            <span class="bg-num">04</span>
+          </div>
+          <span class="badge" data-i="b4">Unlocked</span>
+          <h2 data-i="s4t">All steps completed</h2>
+          <p class="desc" data-i="s4d">Everything is verified. Tap below to open the exclusive links.</p>
+          <button id="go" type="button" class="btn-action unlock off" data-i="s4btn">Open the Vault →</button>
+        </div>
+
+        <div class="nav">
+          <button id="prev" type="button" class="btn-ghost" disabled data-i="back">← Back</button>
+          <div class="dots" id="dots">
+            <i class="active"></i><i></i><i></i><i></i>
+          </div>
+          <button id="next" type="button" class="btn-primary" data-i="next">Next →</button>
+        </div>
+
+        <div class="count" id="count">0 of 3 steps done</div>
+      </section>
+    </div>
+  </main>
+
+  <main class="vault" id="vault" hidden>
+    <div class="vault-head">
+      <div>
+        <h1>Akash <span class="grad">Vault</span></h1>
+        <p data-i="vSub">All unlocked resources &amp; official links for @sheikhakash69 &amp; @Akash_eth.</p>
+      </div>
+      <button id="backGate" type="button" class="btn-ghost" data-i="vBack">← Back to Steps</button>
+    </div>
+
+    <section class="vault-sec">
+      <h2>Featured Links (Sample — Replace with Your Links)</h2>
+      <ul class="vault-grid">
+        <li>
+          <a href="https://x.com/sheikhakash69" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">X</span>
+              <span class="v-info">
+                <strong>Official X Profile</strong>
+                <small>@sheikhakash69 updates &amp; threads</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/Akash_eth" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">TG</span>
+              <span class="v-info">
+                <strong>Telegram Community</strong>
+                <small>@Akash_eth announcements &amp; alpha</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#resource-1">
+            <span class="v-left">
+              <span class="v-ico">01</span>
+              <span class="v-info">
+                <strong>Resource Link #1</strong>
+                <small>Add your custom drop / guide link here</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // Dynamic Live Background: Holographic Iridescent Prism Waves + Rotating Glass Crystals
+      const canvas = document.getElementById("fx");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1, time = 0;
+      const pointer = { nx: 0, ny: 0, tx: 0, ty: 0 };
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      window.addEventListener("resize", resize);
+      resize();
+
+      const spot = document.getElementById("spotlight");
+      window.addEventListener("pointermove", (e) => {
+        pointer.tx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
+        pointer.ty = (e.clientY / Math.max(h, 1) - 0.5) * 2;
+        spot.style.left = e.clientX + "px";
+        spot.style.top = e.clientY + "px";
+      });
+
+      // Flowing holographic ribbons across the screen
+      const ribbons = [
+        { y: 0.25, amp: 52, freq: 0.0022, speed: 0.018, c1: "rgba(249, 115, 22, 0.18)", c2: "rgba(236, 72, 153, 0.16)" },
+        { y: 0.52, amp: 65, freq: 0.0018, speed: -0.014, c1: "rgba(244, 114, 182, 0.20)", c2: "rgba(251, 191, 36, 0.16)" },
+        { y: 0.78, amp: 56, freq: 0.0025, speed: 0.021, c1: "rgba(219, 39, 119, 0.18)", c2: "rgba(251, 146, 60, 0.20)" }
+      ];
+
+      // Floating 3D-like faceted glass prisms
+      const prisms = Array.from({ length: 14 }, (_, idx) => ({
+        x: Math.random(),
+        y: Math.random(),
+        size: 26 + (idx % 5) * 14,
+        sides: idx % 2 === 0 ? 6 : 4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.012,
+        vx: (Math.random() - 0.5) * 0.00035,
+        vy: -Math.random() * 0.0003 - 0.00012,
+        depth: 0.4 + (idx % 4) * 0.22,
+        hue: [22, 338, 352, 42][idx % 4]
+      }));
+
+      // Shimmering pearl sparkles
+      const sparkles = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 2 + 0.9,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.03 + Math.random() * 0.03
+      }));
+
+      const drawPrism = (p, t) => {
+        const px = p.x * w + pointer.nx * 24 * p.depth;
+        const py = p.y * h + pointer.ny * 18 * p.depth;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(p.rot);
+
+        // Outer polygon
+        ctx.beginPath();
+        for (let i = 0; i < p.sides; i++) {
+          const ang = (i * Math.PI * 2) / p.sides;
+          const x = Math.cos(ang) * p.size;
+          const y = Math.sin(ang) * p.size;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+
+        // Iridescent glass fill
+        const grad = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
+        const shift = (Math.sin(t * 0.02 + p.rot) + 1) * 18;
+        grad.addColorStop(0, `hsla(${p.hue + shift}, 95%, 72%, 0.24)`);
+        grad.addColorStop(0.5, "rgba(255, 255, 255, 0.34)");
+        grad.addColorStop(1, `hsla(${p.hue + 35 + shift}, 92%, 65%, 0.20)`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Specular crystal rim
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.stroke();
+
+        // Inner facet lines for 3D prism look
+        ctx.beginPath();
+        for (let i = 0; i < p.sides; i += 2) {
+          const ang = (i * Math.PI * 2) / p.sides;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ang) * p.size, Math.sin(ang) * p.size);
+        }
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.restore();
+      };
+
+      const tick = () => {
+        time += 1;
+        pointer.nx += (pointer.tx - pointer.nx) * 0.05;
+        pointer.ny += (pointer.ty - pointer.ny) * 0.05;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Flowing Holographic Silk Ribbons
+        for (const rb of ribbons) {
+          ctx.beginPath();
+          const baseY = h * rb.y + pointer.ny * 14;
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 24) {
+            const y = baseY +
+              Math.sin(x * rb.freq + time * rb.speed) * rb.amp +
+              Math.cos(x * rb.freq * 0.55 - time * rb.speed * 0.7) * (rb.amp * 0.45);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+
+          const rg = ctx.createLinearGradient(0, baseY - rb.amp, w, h);
+          rg.addColorStop(0, rb.c1);
+          rg.addColorStop(1, rb.c2);
+          ctx.fillStyle = rg;
+          ctx.fill();
+        }
+
+        // 2. Rotating Faceted Glass Prisms
+        for (const p of prisms) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < -0.12) { p.y = 1.12; p.x = Math.random(); }
+          if (p.x < -0.12) p.x = 1.12;
+          if (p.x > 1.12) p.x = -0.12;
+          drawPrism(p, time);
+        }
+
+        // 3. Pearl Shimmer Sparkles
+        for (const s of sparkles) {
+          const glow = (Math.sin(time * s.speed + s.phase) + 1) * 0.5;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r * (0.7 + glow * 0.6), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + glow * 0.55})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      };
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        tick();
+      }
+
+      const STORAGE_KEY = "akash_gate_v3";
+      const bnDigits = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+
+      const i18n = {
+        en: {
+          heroTitle: 'Unlock the <span class="grad">drop.</span>',
+          heroSub: "Complete the verification steps below—paste an X post link, follow @sheikhakash69, and join @Akash_eth on Telegram to unlock access.",
+          c1: "Paste X post link", t1: "Step 1",
+          c2: "Follow @sheikhakash69", t2: "Step 2",
+          c3: "Join @Akash_eth", t3: "Step 3",
+          c4: "Open the vault", t4: "Unlock",
+          how: "Verification Progress",
+          b1: "Step 1 of 3", s1t: "Paste a post link", s1d: "Copy and paste a valid X (Twitter) post link below to verify.", paste: "Paste",
+          b2: "Step 2 of 3", s2t: "Follow @sheikhakash69", s2d: "Open X and follow @sheikhakash69 to unlock the next step.", s2btn: "Follow on X →",
+          b3: "Step 3 of 3", s3t: "Join @Akash_eth", s3d: "Join the Telegram channel @Akash_eth for updates and drops.", s3btn: "Join Telegram →",
+          b4: "Unlocked", s4t: "All steps completed", s4d: "Everything is verified. Tap below to open the exclusive links.", s4btn: "Open the Vault →",
+          back: "← Back", next: "Next →",
+          vSub: "All unlocked resources & official links for @sheikhakash69 & @Akash_eth.",
+          vBack: "← Back to Steps",
+          errEmpty: "Paste an X post link first, e.g. x.com/username/status/123",
+          errInvalid: "Please enter a valid X post link (x.com/.../status/...)",
+          okLink: "Post link verified",
+          errFollow: "Tap Follow on X first",
+          okFollow: "X follow step completed",
+          errTg: "Tap Join Telegram first",
+          okTg: "Telegram step completed",
+          pos: (s) => `${s} / 4`,
+          count: (n) => `${n} of 3 steps done`
+        },
+        bn: {
+          heroTitle: 'ভল্ট <span class="grad">আনলক করুন।</span>',
+          heroSub: "নিচের ধাপগুলো সম্পন্ন করুন—একটি X পোস্টের লিংক দিন, @sheikhakash69 ফলো করুন এবং @Akash_eth টেলিগ্রামে জয়েন করুন।",
+          c1: "X পোস্ট লিংক দিন", t1: "ধাপ ১",
+          c2: "@sheikhakash69 ফলো করুন", t2: "ধাপ ২",
+          c3: "@Akash_eth জয়েন করুন", t3: "ধাপ ৩",
+          c4: "ভল্ট ওপেন করুন", t4: "আনলক",
+          how: "ভেরিফিকেশন অগ্রগতি",
+          b1: "ধাপ ১ / ৩", s1t: "পোস্ট লিংক পেস্ট করুন", s1d: "যাচাই করতে নিচে একটি সঠিক X (Twitter) পোস্টের লিংক দিন।", paste: "পেস্ট",
+          b2: "ধাপ ২ / ৩", s2t: "@sheikhakash69 ফলো করুন", s2d: "পরবর্তী ধাপে যেতে X-এ গিয়ে @sheikhakash69 ফলো করুন।", s2btn: "X-এ ফলো করুন →",
+          b3: "ধাপ ৩ / ৩", s3t: "@Akash_eth জয়েন করুন", s3d: "সকল আপডেট ও ড্রপ পেতে টেলিগ্রাম চ্যানেল @Akash_eth-এ জয়েন করুন।", s3btn: "Telegram-এ জয়েন করুন →",
+          b4: "আনলক সম্পন্ন", s4t: "সব ধাপ সম্পন্ন হয়েছে", s4d: "সবকিছু ভেরিফাই হয়েছে। এক্সক্লুসিভ লিংক দেখতে নিচে ক্লিক করুন।", s4btn: "ভল্ট ওপেন করুন →",
+          back: "← পেছনে", next: "পরবর্তী →",
+          vSub: "@sheikhakash69 এবং @Akash_eth-এর আনলক হওয়া সকল রিসোর্স ও লিংক।",
+          vBack: "← ধাপগুলোতে ফিরে যান",
+          errEmpty: "প্রথমে একটি X পোস্টের লিংক দিন, যেমন x.com/username/status/123",
+          errInvalid: "সঠিক X পোস্টের লিংক দিন (x.com/.../status/...)",
+          okLink: "পোস্ট লিংক গৃহীত হয়েছে",
+          errFollow: "প্রথমে Follow on X বাটনে ক্লিক করুন",
+          okFollow: "X ফলো ধাপ সম্পন্ন হয়েছে",
+          errTg: "প্রথমে Join Telegram বাটনে ক্লিক করুন",
+          okTg: "টেলিগ্রাম ধাপ সম্পন্ন হয়েছে",
+          pos: (s) => `${bnDigits(s)} / ৪`,
+          count: (n) => `৩টির মধ্যে ${bnDigits(n)}টি ধাপ সম্পন্ন`
+        },
+        es: {
+          heroTitle: 'Desbloquea el <span class="grad">drop.</span>',
+          heroSub: "Completa los pasos de verificación: pega un enlace de X, sigue a @sheikhakash69 y únete a @Akash_eth en Telegram.",
+          c1: "Pega un enlace de X", t1: "Paso 1",
+          c2: "Sigue a @sheikhakash69", t2: "Paso 2",
+          c3: "Únete a @Akash_eth", t3: "Paso 3",
+          c4: "Abrir el enlace", t4: "Abrir",
+          how: "Progreso",
+          b1: "Paso 1 de 3", s1t: "Pega un enlace", s1d: "Pega abajo el enlace de una publicación de X.", paste: "Pegar",
+          b2: "Paso 2 de 3", s2t: "Sigue a @sheikhakash69", s2d: "Abre X y sigue a @sheikhakash69 para continuar.", s2btn: "Seguir en X →",
+          b3: "Paso 3 de 3", s3t: "Únete a @Akash_eth", s3d: "Únete al canal de Telegram @Akash_eth.", s3btn: "Unirse a Telegram →",
+          b4: "Listo", s4t: "Pasos completados", s4d: "Todo verificado. Pulsa abajo para abrir los enlaces.", s4btn: "Abrir ahora →",
+          back: "← Atrás", next: "Siguiente →",
+          vSub: "Enlaces desbloqueados de @sheikhakash69 y @Akash_eth.",
+          vBack: "← Volver",
+          errEmpty: "Pega primero un enlace de X",
+          errInvalid: "Ingresa un enlace válido (x.com/.../status/...)",
+          okLink: "Enlace verificado",
+          errFollow: "Pulsa primero Seguir en X",
+          okFollow: "Paso de X completado",
+          errTg: "Pulsa primero Unirse a Telegram",
+          okTg: "Paso de Telegram completado",
+          pos: (s) => `${s} / 4`,
+          count: (n) => `${n} de 3 pasos listos`
+        },
+        hi: {
+          heroTitle: 'ड्रॉप <span class="grad">अनलॉक करें।</span>',
+          heroSub: "नीचे दिए गए चरण पूरे करें—X पोस्ट लिंक पेस्ट करें, @sheikhakash69 को फॉलो करें और @Akash_eth टेलीग्राम से जुड़ें।",
+          c1: "X पोस्ट लिंक पेस्ट करें", t1: "चरण 1",
+          c2: "@sheikhakash69 फॉलो करें", t2: "चरण 2",
+          c3: "@Akash_eth से जुड़ें", t3: "चरण 3",
+          c4: "वॉल्ट खोलें", t4: "अनलॉक",
+          how: "प्रगति",
+          b1: "चरण 1 / 3", s1t: "पोस्ट लिंक पेस्ट करें", s1d: "सत्यापित करने के लिए X पोस्ट का लिंक पेस्ट करें।", paste: "पेस्ट",
+          b2: "चरण 2 / 3", s2t: "@sheikhakash69 फॉलो करें", s2d: "आगे बढ़ने के लिए X पर @sheikhakash69 को फॉलो करें।", s2btn: "X पर फॉलो करें →",
+          b3: "चरण 3 / 3", s3t: "@Akash_eth से जुड़ें", s3d: "अपडेट के लिए टेलीग्राम चैनल @Akash_eth से जुड़ें।", s3btn: "Telegram से जुड़ें →",
+          b4: "अनलॉक", s4t: "सभी चरण पूरे हुए", s4d: "लिंक अनलॉक हो गए हैं। नीचे क्लिक करें।", s4btn: "वॉल्ट खोलें →",
+          back: "← पीछे", next: "आगे →",
+          vSub: "@sheikhakash69 और @Akash_eth के अनलॉक किए गए लिंक।",
+          vBack: "← वापस जाएं",
+          errEmpty: "पहले X पोस्ट का लिंक पेस्ट करें",
+          errInvalid: "सही X पोस्ट लिंक डालें (x.com/.../status/...)",
+          okLink: "लिंक सत्यापित हुआ",
+          errFollow: "पहले Follow on X पर क्लिक करें",
+          okFollow: "X चरण पूरा हुआ",
+          errTg: "पहले Join Telegram पर क्लिक करें",
+          okTg: "टेलीग्राम चरण पूरा हुआ",
+          pos: (s) => `${s} / 4`,
+          count: (n) => `3 में से ${n} चरण पूरे`
+        }
+      };
+
+      const state = { step: 0, lang: "en", url: "", s1: false, s2: false, s3: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") Object.assign(state, saved);
+      } catch {}
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+
+      const $ = (id) => document.getElementById(id);
+      const steps = [...document.querySelectorAll(".step")];
+      const bars = [...document.querySelectorAll("#bars i")];
+      const dots = [...document.querySelectorAll("#dots i")];
+      const listItems = [$("l1"), $("l2"), $("l3"), $("l4")];
+      const urlInput = $("url");
+      const n1 = $("n1"), n2 = $("n2"), n3 = $("n3");
+
+      const isValidXPost = (val) => {
+        try {
+          const u = new URL(val.trim());
+          const host = u.hostname.replace(/^www\./, "").toLowerCase();
+          return (host === "x.com" || host === "twitter.com") && /\/status\/\d+/i.test(u.pathname);
+        } catch {
+          return false;
+        }
+      };
+
+      const t = () => i18n[state.lang] || i18n.en;
+
+      const applyLang = () => {
+        const dict = t();
+        $("heroTitle").innerHTML = dict.heroTitle;
+        $("heroSub").textContent = dict.heroSub;
+        document.querySelectorAll("[data-i]").forEach((el) => {
+          const k = el.getAttribute("data-i");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        render();
+      };
+
+      const setNote = (el, msg, cls) => {
+        el.textContent = msg;
+        el.className = "note" + (cls ? " " + cls : "");
+      };
+
+      const render = () => {
+        const dict = t();
+        const doneArr = [state.s1, state.s2, state.s3];
+        const doneCount = doneArr.filter(Boolean).length;
+        const allDone = doneCount === 3;
+
+        steps.forEach((el, idx) => { el.hidden = idx !== state.step; });
+        bars.forEach((el, idx) => {
+          el.className = idx < 3 && doneArr[idx] ? "done" : idx === state.step ? "active" : "";
+        });
+        dots.forEach((el, idx) => { el.className = idx === state.step ? "active" : ""; });
+        listItems.forEach((el, idx) => {
+          const isDone = idx < 3 ? doneArr[idx] : allDone;
+          el.className = isDone ? "done" : idx === state.step ? "active" : "";
+          el.querySelector(".chk-dot").textContent = isDone ? "✓" : "";
+        });
+
+        $("pos").textContent = dict.pos(state.step + 1);
+        $("count").textContent = dict.count(doneCount);
+        $("prev").disabled = state.step === 0;
+        $("next").style.visibility = state.step === 3 ? "hidden" : "visible";
+        $("go").classList.toggle("off", !allDone);
+
+        if (state.s1) setNote(n1, dict.okLink, "ok");
+        if (state.s2) setNote(n2, dict.okFollow, "ok");
+        if (state.s3) setNote(n3, dict.okTg, "ok");
+      };
+
+      urlInput.value = state.url;
+      urlInput.addEventListener("input", () => {
+        state.url = urlInput.value.trim();
+        state.s1 = isValidXPost(state.url);
+        if (state.s1) setNote(n1, t().okLink, "ok");
+        else if (!state.url) setNote(n1, "", "");
+        else setNote(n1, t().errInvalid, "err");
+        save();
+        render();
+      });
+
+      $("paste").addEventListener("click", async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          urlInput.value = clip.trim();
+          urlInput.dispatchEvent(new Event("input"));
+        } catch {
+          urlInput.focus();
+        }
+      });
+
+      $("followX").addEventListener("click", () => { state.s2 = true; save(); render(); });
+      $("joinTg").addEventListener("click", () => { state.s3 = true; save(); render(); });
+
+      $("next").addEventListener("click", () => {
+        const dict = t();
+        if (state.step === 0 && !state.s1) {
+          setNote(n1, urlInput.value.trim() ? dict.errInvalid : dict.errEmpty, "err");
+          return;
+        }
+        if (state.step === 1 && !state.s2) { setNote(n2, dict.errFollow, "err"); return; }
+        if (state.step === 2 && !state.s3) { setNote(n3, dict.errTg, "err"); return; }
+        if (state.step < 3) { state.step++; save(); render(); }
+      });
+
+      $("prev").addEventListener("click", () => {
+        if (state.step > 0) { state.step--; save(); render(); }
+      });
+
+      $("go").addEventListener("click", () => {
+        if (state.s1 && state.s2 && state.s3) {
+          $("gate").hidden = true;
+          $("vault").hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $("backGate").addEventListener("click", () => {
+        $("vault").hidden = true;
+        $("gate").hidden = false;
+      });
+
+      $("lang").value = state.lang;
+      $("lang").addEventListener("change", (e) => {
+        state.lang = e.target.value;
+        save();
+        applyLang();
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
