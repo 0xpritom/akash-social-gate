@@ -480,7 +480,64 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
+    }
+
+    .step-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.14);
+      box-shadow: 0 6px 18px -6px rgba(190, 24, 93, 0.12);
+    }
+
+    .av-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .av-wrap .ico-box.avatar {
+      width: 48px;
+      height: 48px;
+    }
+
+    .plat-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .plat-badge.x { background: #1c1015; }
+    .plat-badge.tg { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+
+    .prof-meta strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .prof-meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-top: 2px;
     }
 
     .ico-box {
@@ -814,7 +871,7 @@
               <span class="social-dot tg">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
               </span>
-              Telegram
+              @zaknation69
             </a>
           </div>
         </div>
@@ -853,8 +910,19 @@
         <!-- Step 1: Follow X -->
         <div class="step" data-step="0">
           <div class="step-top">
-            <div class="ico-box avatar">
-              <img src="./avatar.jpg" alt="Akash (@sheikhakash69)" />
+            <div class="step-profile">
+              <div class="av-wrap">
+                <div class="ico-box avatar">
+                  <img src="./avatar.jpg" alt="Akash (@sheikhakash69)" />
+                </div>
+                <span class="plat-badge x" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </span>
+              </div>
+              <div class="prof-meta">
+                <strong>Akash</strong>
+                <span>@sheikhakash69</span>
+              </div>
             </div>
             <span class="bg-num">01</span>
           </div>
@@ -868,8 +936,19 @@
         <!-- Step 2: Join Telegram Group -->
         <div class="step" data-step="1" hidden>
           <div class="step-top">
-            <div class="ico-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#e11d48"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            <div class="step-profile">
+              <div class="av-wrap">
+                <div class="ico-box avatar">
+                  <img src="./tg-avatar.jpg" alt="ZAK NATION (@zaknation69)" />
+                </div>
+                <span class="plat-badge tg" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                </span>
+              </div>
+              <div class="prof-meta">
+                <strong>ZAK NATION</strong>
+                <span>@zaknation69</span>
+              </div>
             </div>
             <span class="bg-num">02</span>
           </div>
