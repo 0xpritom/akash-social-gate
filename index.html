@@ -991,11 +991,11 @@
 
         <ul class="checklist" id="checklist">
           <li id="l1" class="active">
-            <span class="chk-left"><span class="chk-dot"></span><span data-i="c1">Follow @sheikhakash69</span></span>
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c1">Join Telegram Group</span></span>
             <span class="chk-tag" data-i="t1">Step 1</span>
           </li>
           <li id="l2">
-            <span class="chk-left"><span class="chk-dot"></span><span data-i="c2">Join Telegram Group</span></span>
+            <span class="chk-left"><span class="chk-dot"></span><span data-i="c2">Follow @sheikhakash69</span></span>
             <span class="chk-tag" data-i="t2">Step 2</span>
           </li>
           <li id="l3">
@@ -1015,34 +1015,8 @@
           <i class="active"></i><i></i><i></i>
         </div>
 
-        <!-- Step 1: Follow X -->
+        <!-- Step 1: Join Telegram Group -->
         <div class="step" data-step="0">
-          <div class="step-top">
-            <div class="step-profile">
-              <div class="av-wrap">
-                <div class="ico-box avatar">
-                  <img src="./avatar.jpg" alt="Akash (@sheikhakash69)" />
-                </div>
-                <span class="plat-badge x" aria-hidden="true">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </span>
-              </div>
-              <div class="prof-meta">
-                <strong>Akash</strong>
-                <span>@sheikhakash69</span>
-              </div>
-            </div>
-            <span class="bg-num">01</span>
-          </div>
-          <span class="badge" data-i="b1">Step 1 of 2</span>
-          <h2 data-i="s1t">Follow @sheikhakash69</h2>
-          <p class="desc" data-i="s1d">Visit X and follow @sheikhakash69 to unlock the next step.</p>
-          <a id="followX" class="btn-action" href="https://x.com/sheikhakash69" target="_blank" rel="noopener" data-i="s1btn">Follow on X →</a>
-          <p class="note" id="n1" role="status"></p>
-        </div>
-
-        <!-- Step 2: Join Telegram Group -->
-        <div class="step" data-step="1" hidden>
           <div class="step-top">
             <div class="step-profile">
               <div class="av-wrap">
@@ -1058,12 +1032,38 @@
                 <span>@zaknation69</span>
               </div>
             </div>
+            <span class="bg-num">01</span>
+          </div>
+          <span class="badge" data-i="b1">Step 1 of 2</span>
+          <h2 data-i="s1t">Join Telegram Group</h2>
+          <p class="desc" data-i="s1d">Join the @zaknation69 Telegram group to unlock the next step.</p>
+          <a id="joinTg" class="btn-action tg" href="https://t.me/zaknation69" target="_blank" rel="noopener" data-i="s1btn">Join Telegram Group →</a>
+          <p class="note" id="n1" role="status"></p>
+        </div>
+
+        <!-- Step 2: Follow X -->
+        <div class="step" data-step="1" hidden>
+          <div class="step-top">
+            <div class="step-profile">
+              <div class="av-wrap">
+                <div class="ico-box avatar">
+                  <img src="./avatar.jpg" alt="Akash (@sheikhakash69)" />
+                </div>
+                <span class="plat-badge x" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </span>
+              </div>
+              <div class="prof-meta">
+                <strong>Akash</strong>
+                <span>@sheikhakash69</span>
+              </div>
+            </div>
             <span class="bg-num">02</span>
           </div>
           <span class="badge" data-i="b2">Step 2 of 2</span>
-          <h2 data-i="s2t">Join Telegram Group</h2>
-          <p class="desc" data-i="s2d">Join the @zaknation69 Telegram group for insider drops and updates.</p>
-          <a id="joinTg" class="btn-action tg" href="https://t.me/zaknation69" target="_blank" rel="noopener" data-i="s2btn">Join Telegram Group →</a>
+          <h2 data-i="s2t">Follow @sheikhakash69</h2>
+          <p class="desc" data-i="s2d">Visit X and follow @sheikhakash69 to unlock Akash Insider.</p>
+          <a id="followX" class="btn-action" href="https://x.com/sheikhakash69" target="_blank" rel="noopener" data-i="s2btn">Follow on X →</a>
           <p class="note" id="n2" role="status"></p>
         </div>
 
@@ -1398,91 +1398,91 @@
         tick();
       }
 
-      const STORAGE_KEY = "akash_insider_v1";
+      const STORAGE_KEY = "akash_insider_v2";
       const bnDigits = (s) => String(s).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 
       const i18n = {
         en: {
           role: "VIP Drops & Inside Info",
           heroTitle: 'Explore what’s <span class="grad">inside.</span>',
-          heroSub: "Follow on X and join our Telegram group below to unlock the insider drops, notes, and private resources waiting inside.",
-          c1: "Follow @sheikhakash69", t1: "Step 1",
-          c2: "Join Telegram Group", t2: "Step 2",
+          heroSub: "Join our Telegram group and follow on X below to unlock the insider drops, notes, and private resources waiting inside.",
+          c1: "Join Telegram Group", t1: "Step 1",
+          c2: "Follow @sheikhakash69", t2: "Step 2",
           c3: "Access resources inside", t3: "Ready",
           how: "Verification Progress",
-          b1: "Step 1 of 2", s1t: "Follow @sheikhakash69", s1d: "Visit X and follow @sheikhakash69 to unlock the next step.", s1btn: "Follow on X →",
-          b2: "Step 2 of 2", s2t: "Join Telegram Group", s2d: "Join the @zaknation69 Telegram group for insider drops and updates.", s2btn: "Join Telegram Group →",
+          b1: "Step 1 of 2", s1t: "Join Telegram Group", s1d: "Join the @zaknation69 Telegram group to unlock the next step.", s1btn: "Join Telegram Group →",
+          b2: "Step 2 of 2", s2t: "Follow @sheikhakash69", s2d: "Visit X and follow @sheikhakash69 to unlock Akash Insider.", s2btn: "Follow on X →",
           b3: "Access Ready", s3t: "All steps completed", s3d: "Everything is verified. Tap below to open Akash Insider.", s3btn: "Open Akash Insider →",
           back: "← Back", next: "Next →",
-          vSub: "All unlocked VIP drops, inside info & official links.",
+          vSub: "All unlocked VIP drops, inside info & curated Web3 tools.",
           vBack: "← Back to Steps",
-          errFollow: "Tap Follow on X first",
-          okFollow: "X follow step completed",
           errTg: "Tap Join Telegram Group first",
           okTg: "Telegram group step completed",
+          errFollow: "Tap Follow on X first",
+          okFollow: "X follow step completed",
           pos: (s) => `${s} / 3`,
           count: (n) => `${n} of 2 steps done`
         },
         bn: {
           role: "ভিআইপি ড্রপস ও ইনসাইড ইনফো",
           heroTitle: 'ভেতরে কী <span class="grad">রয়েছে দেখুন।</span>',
-          heroSub: "নিচের X-এ ফলো করে এবং টেলিগ্রাম গ্রুপে জয়েন করে ভেতরে থাকা ভিআইপি ড্রপ ও ইনসাইড ইনফো আনলক করুন।",
-          c1: "@sheikhakash69 ফলো করুন", t1: "ধাপ ১",
-          c2: "টেলিগ্রাম গ্রুপে জয়েন করুন", t2: "ধাপ ২",
+          heroSub: "নিচের টেলিগ্রাম গ্রুপে জয়েন করে এবং X-এ ফলো করে ভেতরে থাকা ভিআইপি ড্রপ ও ইনসাইড ইনফো আনলক করুন।",
+          c1: "টেলিগ্রাম গ্রুপে জয়েন করুন", t1: "ধাপ ১",
+          c2: "@sheikhakash69 ফলো করুন", t2: "ধাপ ২",
           c3: "ভেতরের রিসোর্স দেখুন", t3: "প্রস্তুত",
           how: "ভেরিফিকেশন অগ্রগতি",
-          b1: "ধাপ ১ / ২", s1t: "@sheikhakash69 ফলো করুন", s1d: "পরবর্তী ধাপে যেতে X-এ গিয়ে @sheikhakash69 ফলো করুন।", s1btn: "X-এ ফলো করুন →",
-          b2: "ধাপ ২ / ২", s2t: "টেলিগ্রাম গ্রুপে জয়েন করুন", s2d: "ইনসাইড ড্রপ ও আপডেট পেতে @zaknation69 গ্রুপে জয়েন করুন।", s2btn: "Telegram গ্রুপে জয়েন করুন →",
+          b1: "ধাপ ১ / ২", s1t: "টেলিগ্রাম গ্রুপে জয়েন করুন", s1d: "পরবর্তী ধাপে যেতে @zaknation69 টেলিগ্রাম গ্রুপে জয়েন করুন।", s1btn: "Telegram গ্রুপে জয়েন করুন →",
+          b2: "ধাপ ২ / ২", s2t: "@sheikhakash69 ফলো করুন", s2d: "Akash Insider আনলক করতে X-এ গিয়ে @sheikhakash69 ফলো করুন।", s2btn: "X-এ ফলো করুন →",
           b3: "প্রস্তুত", s3t: "সব ধাপ সম্পন্ন হয়েছে", s3d: "সবকিছু ভেরিফাই হয়েছে। ভেতরের রিসোর্স দেখতে নিচে ক্লিক করুন।", s3btn: "Akash Insider ওপেন করুন →",
           back: "← পেছনে", next: "পরবর্তী →",
           vSub: "আনলক হওয়া সকল ভিআইপি ড্রপ, ইনসাইড ইনফো ও অফিশিয়াল লিংক।",
           vBack: "← ধাপগুলোতে ফিরে যান",
-          errFollow: "প্রথমে Follow on X বাটনে ক্লিক করুন",
-          okFollow: "X ফলো ধাপ সম্পন্ন হয়েছে",
           errTg: "প্রথমে Join Telegram Group বাটনে ক্লিক করুন",
           okTg: "টেলিগ্রাম গ্রুপ ধাপ সম্পন্ন হয়েছে",
+          errFollow: "প্রথমে Follow on X বাটনে ক্লিক করুন",
+          okFollow: "X ফলো ধাপ সম্পন্ন হয়েছে",
           pos: (s) => `${bnDigits(s)} / ৩`,
           count: (n) => `২টির মধ্যে ${bnDigits(n)}টি ধাপ সম্পন্ন`
         },
         es: {
           role: "Drops VIP e Info Privada",
           heroTitle: 'Explora lo que <span class="grad">hay dentro.</span>',
-          heroSub: "Sigue en X y únete al grupo de Telegram para abrir los recursos y drops exclusivos.",
-          c1: "Sigue a @sheikhakash69", t1: "Paso 1",
-          c2: "Únete al grupo de Telegram", t2: "Paso 2",
+          heroSub: "Únete al grupo de Telegram y sigue en X para abrir los recursos y drops exclusivos.",
+          c1: "Únete al grupo de Telegram", t1: "Paso 1",
+          c2: "Sigue a @sheikhakash69", t2: "Paso 2",
           c3: "Abrir recursos", t3: "Listo",
           how: "Progreso",
-          b1: "Paso 1 de 2", s1t: "Sigue a @sheikhakash69", s1d: "Abre X y sigue a @sheikhakash69 para continuar.", s1btn: "Seguir en X →",
-          b2: "Paso 2 de 2", s2t: "Únete al grupo de Telegram", s2d: "Únete al grupo @zaknation69 para drops y novedades.", s2btn: "Unirse a Telegram →",
+          b1: "Paso 1 de 2", s1t: "Únete al grupo de Telegram", s1d: "Únete al grupo @zaknation69 para continuar.", s1btn: "Unirse a Telegram →",
+          b2: "Paso 2 de 2", s2t: "Sigue a @sheikhakash69", s2d: "Abre X y sigue a @sheikhakash69 para abrir Akash Insider.", s2btn: "Seguir en X →",
           b3: "Listo", s3t: "Pasos completados", s3d: "Todo verificado. Pulsa abajo para abrir Akash Insider.", s3btn: "Abrir Akash Insider →",
           back: "← Atrás", next: "Siguiente →",
           vSub: "Todos los drops VIP y enlaces oficiales desbloqueados.",
           vBack: "← Volver",
-          errFollow: "Pulsa primero Seguir en X",
-          okFollow: "Paso de X completado",
           errTg: "Pulsa primero Unirse a Telegram",
           okTg: "Paso de Telegram completado",
+          errFollow: "Pulsa primero Seguir en X",
+          okFollow: "Paso de X completado",
           pos: (s) => `${s} / 3`,
           count: (n) => `${n} de 2 pasos listos`
         },
         hi: {
           role: "VIP ड्रॉप्स और इनसाइड इन्फो",
           heroTitle: 'देखें अंदर <span class="grad">क्या है।</span>',
-          heroSub: "अंदर मौजूद VIP ड्रॉप्स और संसाधनों को खोलने के लिए X पर फॉलो करें और Telegram ग्रुप से जुड़ें।",
-          c1: "@sheikhakash69 फॉलो करें", t1: "चरण 1",
-          c2: "टेलीग्राम ग्रुप से जुड़ें", t2: "चरण 2",
+          heroSub: "अंदर मौजूद VIP ड्रॉप्स और संसाधनों को खोलने के लिए Telegram ग्रुप से जुड़ें और X पर फॉलो करें।",
+          c1: "टेलीग्राम ग्रुप से जुड़ें", t1: "चरण 1",
+          c2: "@sheikhakash69 फॉलो करें", t2: "चरण 2",
           c3: "संसाधन खोलें", t3: "तैयार",
           how: "प्रगति",
-          b1: "चरण 1 / 2", s1t: "@sheikhakash69 फॉलो करें", s1d: "आगे बढ़ने के लिए X पर @sheikhakash69 को फॉलो करें।", s1btn: "X पर फॉलो करें →",
-          b2: "चरण 2 / 2", s2t: "टेलीग्राम ग्रुप से जुड़ें", s2d: "अपडेट और ड्रॉप्स के लिए @zaknation69 ग्रुप से जुड़ें।", s2btn: "Telegram से जुड़ें →",
+          b1: "चरण 1 / 2", s1t: "टेलीग्राम ग्रुप से जुड़ें", s1d: "आगे बढ़ने के लिए @zaknation69 ग्रुप से जुड़ें।", s1btn: "Telegram से जुड़ें →",
+          b2: "चरण 2 / 2", s2t: "@sheikhakash69 फॉलो करें", s2d: "Akash Insider खोलने के लिए X पर @sheikhakash69 को फॉलो करें।", s2btn: "X पर फॉलो करें →",
           b3: "तैयार", s3t: "सभी चरण पूरे हुए", s3d: "सब सत्यापित हो गया है। नीचे क्लिक करें।", s3btn: "Akash Insider खोलें →",
           back: "← पीछे", next: "आगे →",
           vSub: "सभी अनलॉक किए गए VIP ड्रॉप्स और आधिकारिक लिंक।",
           vBack: "← वापस जाएं",
-          errFollow: "पहले Follow on X पर क्लिक करें",
-          okFollow: "X चरण पूरा हुआ",
           errTg: "पहले Join Telegram Group पर क्लिक करें",
           okTg: "टेलीग्राम चरण पूरा हुआ",
+          errFollow: "पहले Follow on X पर क्लिक करें",
+          okFollow: "X चरण पूरा हुआ",
           pos: (s) => `${s} / 3`,
           count: (n) => `2 में से ${n} चरण पूरे`
         }
@@ -1543,8 +1543,8 @@
         $("next").style.visibility = state.step === 2 ? "hidden" : "visible";
         $("go").classList.toggle("off", !allDone);
 
-        if (state.s1) setNote(n1, dict.okFollow, "ok");
-        if (state.s2) setNote(n2, dict.okTg, "ok");
+        if (state.s1) setNote(n1, dict.okTg, "ok");
+        if (state.s2) setNote(n2, dict.okFollow, "ok");
       };
 
       listItems.forEach((el, idx) => {
@@ -1555,13 +1555,13 @@
         });
       });
 
-      $("followX").addEventListener("click", () => { state.s1 = true; save(); render(); });
-      $("joinTg").addEventListener("click", () => { state.s2 = true; save(); render(); });
+      $("joinTg").addEventListener("click", () => { state.s1 = true; save(); render(); });
+      $("followX").addEventListener("click", () => { state.s2 = true; save(); render(); });
 
       $("next").addEventListener("click", () => {
         const dict = t();
-        if (state.step === 0 && !state.s1) { setNote(n1, dict.errFollow, "err"); return; }
-        if (state.step === 1 && !state.s2) { setNote(n2, dict.errTg, "err"); return; }
+        if (state.step === 0 && !state.s1) { setNote(n1, dict.errTg, "err"); return; }
+        if (state.step === 1 && !state.s2) { setNote(n2, dict.errFollow, "err"); return; }
         if (state.step < 2) { state.step++; save(); render(); }
       });
 
