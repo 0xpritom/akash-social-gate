@@ -732,36 +732,90 @@
       color: var(--mute);
     }
 
-    /* Inside Curated Resources View */
+    /* Inside Unlocked Dashboard */
     main.vault {
       position: relative;
       z-index: 2;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 76px 24px 64px;
+      padding: 72px 24px 68px;
       animation: fadeSlide 0.35s ease;
     }
     main.vault[hidden] { display: none; }
 
-    .vault-head {
+    .vault-hero {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
+      gap: 18px;
+      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 22px 55px -16px rgba(190, 24, 93, 0.16);
+      margin-bottom: 28px;
     }
-    .vault-head h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 8px; }
-    .vault-head p { margin: 0; color: var(--mute); font-size: 15px; }
+
+    .vh-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .vh-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vault-hero h1 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      margin: 0;
+    }
+
+    .unlocked-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .vault-hero p {
+      margin: 4px 0 0;
+      color: var(--mute);
+      font-size: 14px;
+    }
 
     .vault-sec { margin-bottom: 28px; }
+    .vault-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
     .vault-sec h2 {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent-pink);
-      margin: 0 0 14px;
+      margin: 0;
+    }
+
+    .vault-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mute);
     }
 
     .vault-grid {
@@ -769,7 +823,7 @@
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 14px;
     }
 
@@ -778,38 +832,92 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 16px;
-      border-radius: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.94);
       color: var(--text);
       text-decoration: none;
-      box-shadow: 0 10px 24px -10px rgba(190, 24, 93, 0.14);
+      box-shadow: 0 10px 24px -10px rgba(190, 24, 93, 0.12);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .vault-grid a:hover {
       transform: translateY(-2px);
       border-color: var(--accent-orange);
-      box-shadow: 0 14px 28px -10px rgba(249, 115, 22, 0.22);
+      box-shadow: 0 16px 30px -10px rgba(249, 115, 22, 0.22);
     }
 
     .v-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .v-ico {
-      width: 40px; height: 40px;
-      border-radius: 11px;
+      width: 42px; height: 42px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 14px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
       color: #ffffff;
       background: linear-gradient(135deg, #f97316, #e11d48);
       flex-shrink: 0;
     }
-    .v-info strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
-    .v-info small { display: block; color: var(--mute); font-size: 12.5px; }
+    .v-info strong {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+    .v-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.09);
+      color: #be123c;
+    }
+    .v-info small { display: block; color: var(--mute); font-size: 12.5px; line-height: 1.4; }
     .v-arrow { color: var(--mute); font-size: 18px; flex-shrink: 0; }
+
+    /* Insider Strategy & Safety Playbook */
+    .playbook {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+    }
+
+    .pb-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 24px -10px rgba(190, 24, 93, 0.10);
+    }
+
+    .pb-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 6px;
+    }
+
+    .pb-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .pb-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
 
     @media (max-width: 780px) {
       .hero-p, .checklist { display: none; }
@@ -987,24 +1095,35 @@
   </main>
 
   <main class="vault" id="vault" hidden>
-    <div class="vault-head">
-      <div>
-        <h1>Akash <span class="grad">Insider</span></h1>
-        <p data-i="vSub">All unlocked VIP drops, inside info &amp; official links.</p>
+    <div class="vault-hero">
+      <div class="vh-left">
+        <div class="avatar-ring">
+          <img src="./avatar.jpg" alt="Akash" />
+        </div>
+        <div>
+          <div class="vh-title-row">
+            <h1>Akash <span class="grad">Insider</span></h1>
+            <span class="unlocked-pill">✓ Access Unlocked</span>
+          </div>
+          <p data-i="vSub">All unlocked VIP drops, inside info &amp; curated Web3 tools.</p>
+        </div>
       </div>
       <button id="backGate" type="button" class="btn-ghost" data-i="vBack">← Back to Steps</button>
     </div>
 
     <section class="vault-sec">
-      <h2>Featured Links (Sample — Replace with Your Links)</h2>
+      <div class="vault-sec-head">
+        <h2>01 · Official Insider Channels</h2>
+        <span class="vault-count">2 Channels</span>
+      </div>
       <ul class="vault-grid">
         <li>
           <a href="https://x.com/sheikhakash69" target="_blank" rel="noopener">
             <span class="v-left">
               <span class="v-ico">X</span>
               <span class="v-info">
-                <strong>Official X Profile</strong>
-                <small>@sheikhakash69 updates &amp; threads</small>
+                <strong>Akash on X <span class="v-tag">Alpha</span></strong>
+                <small>@sheikhakash69 — threads, market calls &amp; insights</small>
               </span>
             </span>
             <span class="v-arrow">›</span>
@@ -1015,26 +1134,119 @@
             <span class="v-left">
               <span class="v-ico">TG</span>
               <span class="v-info">
-                <strong>Telegram Group</strong>
-                <small>@zaknation69 community &amp; insider drops</small>
-              </span>
-            </span>
-            <span class="v-arrow">›</span>
-          </a>
-        </li>
-        <li>
-          <a href="#resource-1">
-            <span class="v-left">
-              <span class="v-ico">01</span>
-              <span class="v-info">
-                <strong>Insider Resource #1</strong>
-                <small>Add your custom VIP drop / guide link here</small>
+                <strong>ZAK NATION <span class="v-tag">VIP Group</span></strong>
+                <small>@zaknation69 — private drops, alerts &amp; discussion</small>
               </span>
             </span>
             <span class="v-arrow">›</span>
           </a>
         </li>
       </ul>
+    </section>
+
+    <section class="vault-sec">
+      <div class="vault-sec-head">
+        <h2>02 · VIP Research &amp; Drop Toolkit</h2>
+        <span class="vault-count">6 Essential Tools</span>
+      </div>
+      <ul class="vault-grid">
+        <li>
+          <a href="https://cryptorank.io/drophunting" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">DRP</span>
+              <span class="v-info">
+                <strong>CryptoRank Drops <span class="v-tag">Airdrops</span></strong>
+                <small>Track active testnets, retroactive drops &amp; tasks</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://defillama.com" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">TVL</span>
+              <span class="v-info">
+                <strong>DeFiLlama <span class="v-tag">Analytics</span></strong>
+                <small>Protocol TVL, yield pools &amp; chain inflows</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://dexscreener.com" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">DEX</span>
+              <span class="v-info">
+                <strong>DexScreener <span class="v-tag">Live Charts</span></strong>
+                <small>Real-time token pairs, volume &amp; liquidity tracking</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://platform.arkhamintelligence.com" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">ARK</span>
+              <span class="v-info">
+                <strong>Arkham Intel <span class="v-tag">On-Chain</span></strong>
+                <small>Follow smart money &amp; whale wallet movements</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.coingecko.com" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">CGK</span>
+              <span class="v-info">
+                <strong>CoinGecko <span class="v-tag">Market</span></strong>
+                <small>Tokenomics, FDV, market caps &amp; trending narratives</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://revoke.cash" target="_blank" rel="noopener">
+            <span class="v-left">
+              <span class="v-ico">SEC</span>
+              <span class="v-info">
+                <strong>Revoke.cash <span class="v-tag">Security</span></strong>
+                <small>Audit &amp; revoke risky smart-contract approvals</small>
+              </span>
+            </span>
+            <span class="v-arrow">›</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="vault-sec">
+      <div class="vault-sec-head">
+        <h2>03 · Insider Strategy &amp; Safety Playbook</h2>
+        <span class="vault-count">3 Core Rules</span>
+      </div>
+      <div class="playbook">
+        <article class="pb-card">
+          <div class="pb-num">RULE 01</div>
+          <strong>Always Use a Burner Wallet</strong>
+          <p>Never connect your main cold/vault wallet to new testnets or unverified mints. Isolate risk with a dedicated farming wallet.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-num">RULE 02</div>
+          <strong>Follow Liquidity, Not Noise</strong>
+          <p>Check TVL growth on DeFiLlama and smart-money inflows on Arkham before entering any early narrative.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-num">RULE 03</div>
+          <strong>Verify Official Links Only</strong>
+          <p>Double-check announcements inside @sheikhakash69 and @zaknation69 before signing any on-chain transaction.</p>
+        </article>
+      </div>
     </section>
   </main>
 
